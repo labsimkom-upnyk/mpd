@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="google-site-verification" content="trUan8e5d2ZFE9cuDqi2zqMJDxaG5qKQFg_hDj71elA" />
+  <link rel="canonical" href="https://labsimkom-upnyk.github.io/" />
+  <title>Mine Plan Design Laboratory</title>
+  <link rel="icon" type="image/png" href="assets/favicon.png" />
+  <link rel="apple-touch-icon" href="assets/favicon.png" />
+  <meta
+    name="description"
+    content="Official portal of the Mine Planning Practicum — Mine Plan Design Laboratory."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Oswald:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="vendor/lenis.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="page-home">
+  <!-- =========================================================
+       TOP NAVIGATION BAR (ADAPTIVE LIGHT / DARK ON SCROLL)
+       Left: Lab Logo & Name
+       Right: Report Format, Lab Manual, Regulations + Modules & Assistants shortcuts
+       ========================================================= -->
+  <header id="site-header" class="site-header theme-light">
+    <div class="header-wrap">
+      <a href="#welcome" class="brand" data-lenis-scroll="#welcome">
+        <img src="assets/logo-swoosh.png" alt="Mine Plan Design Laboratory Logo" class="brand-logo" />
+        <div class="brand-text">
+          <span class="brand-kicker">LABORATORY</span>
+          <strong class="brand-name">Mine Plan Design Laboratory</strong>
+        </div>
+      </a>
+
+      <button
+        id="nav-toggle"
+        class="nav-toggle"
+        type="button"
+        aria-label="Toggle Navigation"
+        aria-expanded="false"
+        aria-controls="header-nav"
+      >
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav id="header-nav" class="header-nav" aria-label="Main Navigation">
+        <div class="nav-group nav-docs">
+          <a
+            href="https://drive.google.com/drive/folders/1F_GwGfQdwwK6QBRptel_AIBLvNMVPJJE"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="nav-link nav-doc-link"
+          >Report Format</a>
+          <a
+            href="https://drive.google.com/drive/folders/1-zMuTLhX_UpdDlID4rgXIJeVytRyeJQW"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="nav-link nav-doc-link"
+          >Lab Manual</a>
+          <a
+            href="https://drive.google.com/drive/folders/1DL260wVIFwa9GalUEEsTtk2OMoZJF3aE"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="nav-link nav-doc-link"
+          >Regulations</a>
+        </div>
+
+        <span class="nav-divider" aria-hidden="true"></span>
+
+        <div class="nav-group nav-shortcuts">
+          <a href="#modules" class="nav-link nav-section-link" data-section="modules" data-lenis-scroll="#modules">
+            Modules
+          </a>
+          <a href="#assistants" class="nav-link nav-section-link" data-section="assistants" data-lenis-scroll="#assistants">
+            Assistants
+          </a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="smooth-content">
+    <!-- =========================================================
+         SECTION 1: WELCOME HERO WITH PURE-WHITE LOOPING VIDEO
+         ========================================================= -->
+    <section id="welcome" class="band-welcome" data-nav-theme="light">
+      <div class="welcome-video-stage" aria-hidden="true">
+        <video
+          id="hero-opening-video"
+          class="welcome-video"
+          autoplay
+          muted
+          loop
+          playsinline
+          preload="auto"
+          poster="assets/hero-poster.jpg"
+        >
+          <source src="assets/hero-opening.mp4" type="video/mp4" />
+        </video>
+      </div>
+
+      <div class="welcome-overlay">
+        <div class="welcome-heading-wrap" data-parallax="0.18">
+          <span class="welcome-rule" aria-hidden="true"></span>
+          <h1 class="welcome-title">
+            <span class="welcome-line welcome-line-lead"><span>Welcome to</span></span>
+            <span class="welcome-line"><span>Mine Plan Design</span></span>
+            <span class="welcome-line welcome-line-accent"><span>Laboratory</span></span>
+          </h1>
+        </div>
+
+        <a href="#modules" class="scroll-cue" data-lenis-scroll="#modules" aria-label="Scroll to Practicum Modules">
+          <span class="scroll-cue-label">Scroll to Explore</span>
+          <span class="scroll-cue-track" aria-hidden="true">
+            <span class="scroll-cue-dot"></span>
+          </span>
+        </a>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 2: INTERACTIVE MODULES SHOWCASE (EXPANDING CARD SLIDER)
+         ========================================================= -->
+    <section id="modules" class="band-modules" data-nav-theme="light" aria-label="Practicum Modules">
+      <!-- Top horizontal amber timer/progress hairline -->
+      <div class="slider-top-bar" aria-hidden="true">
+        <div id="slider-top-fill" class="slider-top-fill"></div>
+      </div>
+
+      <!-- Full-bleed background canvas + FLIP expansion layer -->
+      <div class="slider-bg-wrap" aria-hidden="true">
+        <div id="slider-bg-base" class="slider-bg-layer"></div>
+        <div id="slider-bg-incoming" class="slider-bg-layer slider-bg-incoming"></div>
+        <div class="slider-scrim"></div>
+      </div>
+
+      <!-- Foreground asymmetric 2-column stage -->
+      <div class="slider-stage">
+        <!-- Left column: Active module title, short narrative, CTA -->
+        <div class="slider-info-col">
+          <div class="slider-accent-rule" aria-hidden="true"></div>
+          <p id="slider-kicker" class="slider-kicker">MODULE 01 &middot; SOFTWARE &amp; DRILLHOLE DATA</p>
+          <h2 id="slider-title" class="slider-title">DRILLING<br />DATABASE</h2>
+          <p id="slider-narrative" class="slider-narrative"></p>
+
+          <div class="slider-cta-row">
+            <a id="slider-cta-icon" href="acara.html?id=01" class="slider-cta-badge" aria-label="Open Active Module">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14"></path>
+                <path d="m13 5 7 7-7 7"></path>
+              </svg>
+            </a>
+            <a id="slider-cta-btn" href="acara.html?id=01" class="slider-cta-pill">
+              <span id="slider-cta-text">Open Module Room</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Right column: Portrait card queue + bottom controls -->
+        <div class="slider-cards-col">
+          <div id="slider-card-track" class="slider-card-track" role="list" aria-label="Upcoming Practicum Modules"></div>
+
+          <div class="slider-controls">
+            <div class="slider-arrows">
+              <button id="slider-prev" class="slider-arrow-btn" type="button" aria-label="Previous Module">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="m15 18-6-6 6-6"></path>
+                </svg>
+              </button>
+              <button id="slider-next" class="slider-arrow-btn" type="button" aria-label="Next Module">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="m9 18 6-6-6-6"></path>
+                </svg>
+              </button>
+            </div>
+
+            <div class="slider-progress-wrap" aria-hidden="true">
+              <div id="slider-progress-fill" class="slider-progress-fill"></div>
+            </div>
+
+            <div class="slider-counter" aria-live="polite">
+              <span id="slider-counter-current" class="slider-counter-current">01</span>
+              <span id="slider-counter-total" class="slider-counter-total">/ 09</span>
+            </div>
+          </div>
+
+          <!-- Quick 1-click module jump strip -->
+          <div id="slider-quick-dots" class="slider-quick-dots" aria-label="Jump to Module"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 3: LABORATORY ASSISTANT TEAM & FOOTER
+         Horizontal scroll + drag + click-to-reveal contact overlay
+         ========================================================= -->
+    <div id="assistants" class="band-assistants" data-nav-theme="light">
+      <section class="assistants-section">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <span class="section-kicker">NEED GUIDANCE OR CONSULTATION?</span>
+              <h2 class="section-title">Laboratory Assistant Team</h2>
+              <p class="section-subtitle">
+                Drag or scroll horizontally to browse all laboratory assistants, then click any card to connect via WhatsApp or Instagram.
+              </p>
+            </div>
+            <div class="asisten-header-controls">
+              <button id="asisten-prev" class="asisten-arrow" type="button" aria-label="Scroll Left">&lsaquo;</button>
+              <button id="asisten-next" class="asisten-arrow" type="button" aria-label="Scroll Right">&rsaquo;</button>
+              <span class="section-badge badge-accent">CONTACT</span>
+            </div>
+          </div>
+
+          <div id="asisten-grid" class="asisten-grid" data-lenis-prevent-horizontal aria-label="Laboratory Assistant Team List"></div>
+        </div>
+      </section>
+
+      <footer class="site-footer">
+        <div class="container">
+          <div class="footer-inner">
+            <div class="footer-brand">
+              <img src="assets/logo-swoosh.png" alt="Mine Plan Design Laboratory Logo" class="footer-logo" />
+              <div>
+                <strong>Mine Plan Design Laboratory</strong>
+                <p>Mine Planning Practicum Portal</p>
+              </div>
+            </div>
+            <div class="footer-right">
+              <div class="footer-links">
+                <a href="https://drive.google.com/drive/folders/1F_GwGfQdwwK6QBRptel_AIBLvNMVPJJE" target="_blank" rel="noopener noreferrer">Report Format</a>
+                <a href="https://drive.google.com/drive/folders/1-zMuTLhX_UpdDlID4rgXIJeVytRyeJQW" target="_blank" rel="noopener noreferrer">Lab Manual</a>
+                <a href="https://drive.google.com/drive/folders/1DL260wVIFwa9GalUEEsTtk2OMoZJF3aE" target="_blank" rel="noopener noreferrer">Regulations</a>
+              </div>
+              <span class="footer-note">&copy; <span id="year-now"></span> Mine Plan Design Laboratory</span>
+            </div>
+          </div>
+        </div>
+      </footer>
+    </div>
+  </main>
+
+  <script src="vendor/lenis.min.js"></script>
+  <script src="data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

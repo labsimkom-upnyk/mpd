@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Practicum Module Room — Mine Plan Design Laboratory</title>
+  <link rel="icon" type="image/png" href="assets/favicon.png" />
+  <link rel="apple-touch-icon" href="assets/favicon.png" />
+  <meta
+    name="description"
+    content="Password-protected practicum module room for the Mine Planning Practicum — Mine Plan Design Laboratory."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Oswald:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="vendor/lenis.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="page-module-room">
+  <!-- Ambient photographic backdrop driven dynamically by active module -->
+  <div id="room-backdrop" class="room-backdrop" aria-hidden="true"></div>
+
+  <!-- =========================================================
+       MODULE ROOM HEADER
+       ========================================================= -->
+  <header class="site-header theme-light is-scrolled">
+    <div class="header-wrap">
+      <a href="index.html#modules" class="room-back-btn">
+        &larr; Back to Home
+      </a>
+
+      <a href="index.html" class="brand room-brand-mini">
+        <img src="assets/logo-swoosh.png" alt="Mine Plan Design Laboratory Logo" class="brand-logo" />
+        <div class="brand-text">
+          <span class="brand-kicker">MINE PLAN DESIGN LABORATORY</span>
+          <strong class="brand-name" id="room-header-title">Module 01</strong>
+        </div>
+      </a>
+    </div>
+  </header>
+
+  <main id="room-main" class="room-main">
+    <div class="container">
+      <!-- Quick Module Switcher (01 - 08) -->
+      <nav id="room-switcher" class="room-switcher" aria-label="Switch Practicum Module"></nav>
+
+      <!-- Password Gate (shown prior to unlocking module content) -->
+      <section id="room-gate" class="room-gate" aria-labelledby="room-gate-title">
+        <div class="room-gate-inner">
+          <span class="room-gate-badge">ACCESS CONTROL</span>
+          <h1 id="room-gate-title" class="room-gate-title">Protected: Module I</h1>
+          <p class="room-gate-desc">
+            This module room is password-protected. Enter the session password provided by your laboratory assistant to unlock slides, datasets, and instructions.
+          </p>
+          <form id="room-gate-form" class="room-gate-form" novalidate>
+            <label for="room-password-input" class="room-gate-label">Password</label>
+            <div class="room-gate-input-row">
+              <input
+                id="room-password-input"
+                class="room-gate-input"
+                type="password"
+                placeholder="Enter module password..."
+                autocomplete="off"
+                required
+              />
+              <button type="submit" class="room-gate-submit">Unlock Module</button>
+            </div>
+          </form>
+          <p id="room-gate-error" class="room-gate-error" role="alert" hidden></p>
+        </div>
+      </section>
+
+      <!-- Protected Module Content (revealed upon valid password) -->
+      <div id="room-protected-content" hidden>
+        <!-- Module Hero -->
+        <section id="room-hero" class="room-hero reveal"></section>
+
+        <!-- Slides, Datasets & Schedule -->
+        <section class="room-section">
+          <div class="section-header room-section-header reveal">
+            <div>
+              <span class="section-kicker">DOWNLOADS &amp; REFERENCES</span>
+              <h2 class="section-title">Presentation Slides, Datasets &amp; Schedule</h2>
+            </div>
+            <span class="section-badge badge-accent" id="room-code-badge">MODULE 01</span>
+          </div>
+          <div id="room-resources" class="room-resources-grid"></div>
+        </section>
+
+        <!-- Learning Objectives & Workflow Steps -->
+        <section class="room-section">
+          <div class="room-two-col">
+            <div class="room-info-card reveal">
+              <span class="section-kicker">OUTCOMES</span>
+              <h3>Learning Objectives</h3>
+              <ul id="room-objectives" class="room-list"></ul>
+            </div>
+
+            <div class="room-info-card reveal">
+              <span class="section-kicker">PROCEDURE</span>
+              <h3>Workflow Steps</h3>
+              <ol id="room-steps" class="room-steps"></ol>
+            </div>
+          </div>
+        </section>
+
+        <!-- Assistant Technical Note -->
+        <section class="room-section">
+          <div class="room-note reveal">
+            <span class="room-note-badge">ASSISTANT NOTE</span>
+            <p id="room-note-text"></p>
+          </div>
+        </section>
+
+        <!-- Prev / Next Module Navigation -->
+        <nav id="room-footer-nav" class="room-footer-nav reveal" aria-label="Previous and Next Modules"></nav>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <img src="assets/logo-swoosh.png" alt="Mine Plan Design Laboratory Logo" class="footer-logo" />
+          <div>
+            <strong>Mine Plan Design Laboratory</strong>
+            <p>Mine Planning Practicum Portal</p>
+          </div>
+        </div>
+        <span class="footer-note">&copy; <span id="year-now"></span> Mine Plan Design Laboratory</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="vendor/lenis.min.js"></script>
+  <script src="data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
