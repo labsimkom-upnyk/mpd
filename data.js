@@ -476,5 +476,96 @@ const ASSISTANTS_LIST = [
     wa: "6281280970439",
     ig: "zzethaf_",
     photo: "assets/asisten-5.jpg"
+  },
+  {
+    name: "Assistant 6",
+    role: "Laboratory Assistant",
+    wa: "6281280970439",
+    ig: "zzethaf_",
+    photo: "assets/asisten-1.jpg"
+  },
+  {
+    name: "Assistant 7",
+    role: "Laboratory Assistant",
+    wa: "6281280970439",
+    ig: "zzethaf_",
+    photo: "assets/asisten-2.jpg"
+  },
+  {
+    name: "Assistant 8",
+    role: "Laboratory Assistant",
+    wa: "6281280970439",
+    ig: "zzethaf_",
+    photo: "assets/asisten-3.jpg"
+  },
+  {
+    name: "Assistant 9",
+    role: "Laboratory Assistant",
+    wa: "6281280970439",
+    ig: "zzethaf_",
+    photo: "assets/asisten-4.jpg"
+  },
+  {
+    name: "Assistant 10",
+    role: "Laboratory Assistant",
+    wa: "6281280970439",
+    ig: "zzethaf_",
+    photo: "assets/asisten-5.jpg"
+  },
+  {
+    name: "Assistant 11",
+    role: "Laboratory Assistant",
+    wa: "6281280970439",
+    ig: "zzethaf_",
+    photo: "assets/asisten-1.jpg"
+  },
+  {
+    name: "Assistant 12",
+    role: "Laboratory Assistant",
+    wa: "6281280970439",
+    ig: "zzethaf_",
+    photo: "assets/asisten-2.jpg"
+  },
+  {
+    name: "Assistant 13",
+    role: "Laboratory Assistant",
+    wa: "6281280970439",
+    ig: "zzethaf_",
+    photo: "assets/asisten-3.jpg"
+  },
+  {
+    name: "Assistant 14",
+    role: "Laboratory Assistant",
+    wa: "6281280970439",
+    ig: "zzethaf_",
+    photo: "assets/asisten-4.jpg"
+  },
+  {
+    name: "Assistant 15",
+    role: "Laboratory Assistant",
+    wa: "6281280970439",
+    ig: "zzethaf_",
+    photo: "assets/asisten-5.jpg"
+  },
+  {
+    name: "Assistant 16",
+    role: "Laboratory Assistant",
+    wa: "6281280970439",
+    ig: "zzethaf_",
+    photo: "assets/asisten-1.jpg"
+  },
+  {
+    name: "Assistant 17",
+    role: "Laboratory Assistant",
+    wa: "6281280970439",
+    ig: "zzethaf_",
+    photo: "assets/asisten-2.jpg"
+  },
+  {
+    name: "Assistant 18",
+    role: "Laboratory Assistant",
+    wa: "6281280970439",
+    ig: "zzethaf_",
+    photo: "assets/asisten-3.jpg"
   }
 ];

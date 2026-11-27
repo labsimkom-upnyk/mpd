@@ -521,8 +521,6 @@ function initModulesSlider() {
           />
           <div class="module-card-scrim" aria-hidden="true"></div>
           <div class="module-card-body">
-            <span class="module-card-bar" aria-hidden="true"></span>
-            <span class="module-card-kicker">${escapeHtml(item.cardKicker)}</span>
             <span class="module-card-label">${escapeHtml(item.cardLabel)}</span>
           </div>
         `;
@@ -731,7 +729,7 @@ function renderAssistantsGrid() {
     return `
       <div
         class="asisten-card"
-        style="--card-idx: ${idx}"
+        style="--card-idx: ${Math.min(idx, 9)}"
         tabindex="0"
         role="button"
         aria-expanded="false"
@@ -767,16 +765,21 @@ function initAssistantsCarouselAndMenu() {
 
   const prevBtn = document.getElementById("asisten-prev");
   const nextBtn = document.getElementById("asisten-next");
-  const scrollStep = 286;
+  const getScrollStep = () => {
+    const firstCard = track.querySelector(".asisten-card");
+    if (!firstCard) return 190;
+    const gap = Number.parseFloat(window.getComputedStyle(track).columnGap) || 16;
+    return firstCard.offsetWidth + gap;
+  };
 
   if (prevBtn) {
     prevBtn.addEventListener("click", () => {
-      track.scrollBy({ left: -scrollStep, behavior: "smooth" });
+      track.scrollBy({ left: -getScrollStep(), behavior: "smooth" });
     });
   }
   if (nextBtn) {
     nextBtn.addEventListener("click", () => {
-      track.scrollBy({ left: scrollStep, behavior: "smooth" });
+      track.scrollBy({ left: getScrollStep(), behavior: "smooth" });
     });
   }
 
@@ -908,7 +911,6 @@ function initModuleRoomPage() {
         <div class="room-hero-copy">
           <div class="room-hero-meta">
             <span class="room-pill room-pill-gold">MODULE ${escapeHtml(mod.id)}</span>
-            <span class="room-pill room-pill-subtle">${escapeHtml(mod.software)}</span>
           </div>
           <h1 class="room-hero-title">${escapeHtml(mod.title)}</h1>
           <p class="room-hero-desc">${escapeHtml(mod.narrative)}</p>
@@ -930,7 +932,6 @@ function initModuleRoomPage() {
             rel="noopener noreferrer"
             class="room-doc-card reveal"
           >
-            <span class="room-doc-code">${escapeHtml(file.code)}</span>
             <h3>${escapeHtml(file.title)}</h3>
             <p>${escapeHtml(file.description)}</p>
             <span class="room-doc-cta">${escapeHtml(file.cta || "Open Link")} &rarr;</span>
