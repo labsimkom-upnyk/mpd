@@ -254,16 +254,27 @@ function initLenisAndScrollEffects() {
 
   // Mobile navigation menu toggle
   if (navToggle && navEl) {
+    const closeMobileNav = () => {
+      if (!navEl.classList.contains("is-open")) return;
+      navEl.classList.remove("is-open");
+      navToggle.setAttribute("aria-expanded", "false");
+    };
+
     navToggle.addEventListener("click", () => {
       const isOpen = navEl.classList.toggle("is-open");
       navToggle.setAttribute("aria-expanded", String(isOpen));
     });
 
+    navEl.querySelectorAll(".nav-doc-link").forEach((link) => {
+      link.addEventListener("click", closeMobileNav);
+    });
+
     document.addEventListener("click", (e) => {
-      if (navEl.classList.contains("is-open") && !e.target.closest(".site-header")) {
-        navEl.classList.remove("is-open");
-        navToggle.setAttribute("aria-expanded", "false");
-      }
+      if (!e.target.closest(".site-header")) closeMobileNav();
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeMobileNav();
     });
   }
 }
