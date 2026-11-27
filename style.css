@@ -66,6 +66,70 @@ a {
 }
 
 /* =========================================================================
+   OPENING (1.0s) & RETURN-TO-HOME (0.5s) LOGO TRANSITION OVERLAY
+   ========================================================================= */
+.page-transition-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: radial-gradient(
+    circle at 50% 40%,
+    rgba(255, 254, 251, 0.97) 0%,
+    rgba(246, 242, 234, 0.99) 100%
+  );
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+  will-change: opacity;
+}
+
+.page-transition-overlay.is-return-mode {
+  transition: opacity 0.22s ease, visibility 0.22s ease;
+}
+
+.page-transition-overlay.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.page-transition-logo {
+  width: min(260px, 64vw);
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 10px 22px rgba(24, 18, 12, 0.14));
+  transform: scale(1);
+  transition: transform 0.34s var(--ease-silk), opacity 0.28s ease;
+  animation: transition-logo-in 0.45s var(--ease-silk) both;
+}
+
+.page-transition-overlay.is-return-mode .page-transition-logo {
+  animation: none;
+  transition: transform 0.24s var(--ease-silk), opacity 0.22s ease;
+}
+
+.page-transition-overlay.is-hidden .page-transition-logo {
+  transform: scale(1.04);
+  opacity: 0;
+}
+
+@keyframes transition-logo-in {
+  from {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* =========================================================================
    TOP NAVIGATION BAR (ADAPTIVE LIGHT / DARK THEME ON SCROLL)
    ========================================================================= */
 .site-header {
@@ -407,6 +471,12 @@ a {
   transform: translate3d(0, calc(var(--hero-progress) * 44px), 0) scale(calc(1 - var(--hero-progress) * 0.04));
   opacity: calc(1 - var(--hero-progress) * 0.55);
   will-change: transform, opacity;
+}
+
+.band-welcome:not(.is-inview) .welcome-video,
+.band-welcome:not(.is-inview) .welcome-rule,
+.band-welcome:not(.is-inview) .scroll-cue {
+  animation-play-state: paused;
 }
 
 .welcome-video {

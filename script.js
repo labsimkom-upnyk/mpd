@@ -7,7 +7,89 @@
 let lenisInstance = null;
 
 /* =========================================================================
-   0. FLOWING WORD-SPLIT & SECTION CHOREOGRAPHY ENGINE
+   0A. OPENING (1.0s) & RETURN-TO-HOME (0.5s) LOGO TRANSITION OVERLAY
+   Covers initial open (1000ms) and returning from acara.html by ANY path:
+   Back to Home button, header logo, browser Back, Alt+Left, or mobile swipe-back (bfcache)
+   ========================================================================= */
+function initPageTransitionOverlay(onRevealReady) {
+  const overlay = document.getElementById("page-transition-overlay");
+  if (!overlay) {
+    if (typeof onRevealReady === "function") onRevealReady();
+    return;
+  }
+
+  const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const OPENING_HOLD_MS = prefersReduced ? 120 : 700; // 700ms hold + 300ms fade = 1.0s total
+  const RETURN_HOLD_MS = prefersReduced ? 80 : 280;   // 280ms hold + 220ms fade = 0.5s total
+
+  let hideTimer = null;
+  let revealedOnce = false;
+
+  function triggerReveal() {
+    if (revealedOnce) return;
+    revealedOnce = true;
+    if (typeof onRevealReady === "function") onRevealReady();
+  }
+
+  function clearReturnMarkers() {
+    try {
+      sessionStorage.removeItem("mpd_from_module");
+    } catch (_) {}
+    try {
+      if (window.location.search.includes("from=acara")) {
+        const cleanUrl = window.location.pathname + window.location.hash;
+        window.history.replaceState(null, "", cleanUrl);
+      }
+    } catch (_) {}
+  }
+
+  function dismissOverlay() {
+    overlay.classList.add("is-hidden");
+    triggerReveal();
+  }
+
+  function playReturnTransition() {
+    clearReturnMarkers();
+    if (hideTimer) clearTimeout(hideTimer);
+
+    // Snap logo overlay visible with zero flicker, then dissolve cleanly in 0.5s total
+    overlay.style.transition = "none";
+    overlay.dataset.mode = "return";
+    overlay.classList.add("is-return-mode");
+    overlay.classList.remove("is-hidden");
+    void overlay.offsetWidth;
+    overlay.style.transition = "";
+
+    hideTimer = setTimeout(dismissOverlay, RETURN_HOLD_MS);
+  }
+
+  // Handle returning from acara.html via browser Back button, Alt+Left, or mobile swipe-back (bfcache)
+  window.addEventListener("pageshow", (event) => {
+    let fromStorage = false;
+    try {
+      fromStorage = sessionStorage.getItem("mpd_from_module") === "1";
+    } catch (_) {}
+
+    if (event.persisted || fromStorage) {
+      playReturnTransition();
+    } else if (!overlay.classList.contains("is-hidden") && revealedOnce) {
+      playReturnTransition();
+    }
+  });
+
+  // Initial load decision (mode set synchronously in inline script in index.html)
+  const isReturn = overlay.dataset.mode === "return" || overlay.classList.contains("is-return-mode");
+  clearReturnMarkers();
+
+  if (isReturn) {
+    hideTimer = setTimeout(dismissOverlay, RETURN_HOLD_MS);
+  } else {
+    hideTimer = setTimeout(dismissOverlay, OPENING_HOLD_MS);
+  }
+}
+
+/* =========================================================================
+   0B. FLOWING WORD-SPLIT & SECTION CHOREOGRAPHY ENGINE
    ========================================================================= */
 function buildFlowWordMarkup(text, baseDelay = 160, stepDelay = 68) {
   const lines = String(text || "").split("\n");
@@ -51,10 +133,10 @@ function splitElementIntoFlowWords(el, baseDelay = 140, stepDelay = 68) {
   el.innerHTML = buildFlowWordMarkup(raw, baseDelay, stepDelay);
 }
 
-function initFlowChoreography() {
+function initFlowChoreography(deferHeroReveal = false) {
   const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  // 1. Stagger navbar items smoothly on initial load
+  // 1. Stagger navbar items smoothly on initial load (synced with opening veil)
   const header = document.getElementById("site-header") || document.querySelector(".site-header");
   if (header) {
     const brand = header.querySelector(".brand");
@@ -65,10 +147,6 @@ function initFlowChoreography() {
     items.forEach((el, i) => {
       el.style.setProperty("--nav-delay", `${60 + i * 48}ms`);
     });
-    requestAnimationFrame(() => {
-      header.classList.add("nav-entered");
-      setTimeout(() => header.classList.add("nav-settled"), 950);
-    });
   }
 
   // 2. Word-split hero welcome title & assistants section title
@@ -76,10 +154,23 @@ function initFlowChoreography() {
   const welcomeSection = document.getElementById("welcome");
   if (welcomeTitle && welcomeSection) {
     splitElementIntoFlowWords(welcomeTitle, 140, 72);
+  }
+
+  function revealHeaderAndHero() {
     requestAnimationFrame(() => {
-      welcomeSection.classList.add("is-inview");
-      setTimeout(() => welcomeSection.classList.add("has-settled"), 1150);
+      if (header) {
+        header.classList.add("nav-entered");
+        setTimeout(() => header.classList.add("nav-settled"), 950);
+      }
+      if (welcomeSection) {
+        welcomeSection.classList.add("is-inview");
+        setTimeout(() => welcomeSection.classList.add("has-settled"), 1150);
+      }
     });
+  }
+
+  if (!deferHeroReveal) {
+    revealHeaderAndHero();
   }
 
   const assistantsTitle = document.querySelector("#assistants .section-title");
@@ -89,11 +180,11 @@ function initFlowChoreography() {
 
   // 3. Observe horizontal bands (#modules & #assistants) for flowing entrance on scroll
   const choreoSections = Array.from(document.querySelectorAll("#modules, #assistants"));
-  if (!choreoSections.length) return;
+  if (!choreoSections.length) return revealHeaderAndHero;
 
   if (prefersReduced || !("IntersectionObserver" in window)) {
     choreoSections.forEach((sec) => sec.classList.add("is-inview", "has-settled"));
-    return;
+    return revealHeaderAndHero;
   }
 
   const settleTimers = new WeakMap();
@@ -129,6 +220,7 @@ function initFlowChoreography() {
   );
 
   choreoSections.forEach((sec) => observer.observe(sec));
+  return revealHeaderAndHero;
 }
 
 /* =========================================================================
@@ -868,6 +960,12 @@ function initModuleRoomPage() {
     return;
   }
 
+  // Flag module room visit so returning to Home via any method (Back button, swipe back, logo)
+  // triggers the 0.5s logo transition veil cleanly
+  try {
+    sessionStorage.setItem("mpd_from_module", "1");
+  } catch (_) {}
+
   const params = new URLSearchParams(window.location.search);
   const requestedId = params.get("id") || MODULES_LIST[0].id;
   let currentIndex = MODULES_LIST.findIndex((m) => m.id === requestedId);
@@ -1081,12 +1179,15 @@ document.addEventListener("DOMContentLoaded", () => {
   const yearEl = document.getElementById("year-now");
   if (yearEl) yearEl.textContent = new Date().getFullYear();
 
+  const hasTransitionOverlay = Boolean(document.getElementById("page-transition-overlay"));
+
   initHeroVideoOptimizer();
   initModulesSlider();
   renderAssistantsGrid();
   initAssistantsCarouselAndMenu();
   initModuleRoomPage();
-  initFlowChoreography();
+  const triggerHeroReveal = initFlowChoreography(hasTransitionOverlay);
+  initPageTransitionOverlay(triggerHeroReveal);
   initScrollReveal();
   initLenisAndScrollEffects();
 });

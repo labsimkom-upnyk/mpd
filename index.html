@@ -23,6 +23,35 @@
 </head>
 <body class="page-home">
   <!-- =========================================================
+       OPENING (1.0s) & RETURN-TO-HOME (0.5s) LOGO TRANSITION VEIL
+       ========================================================= -->
+  <div id="page-transition-overlay" class="page-transition-overlay" role="presentation" aria-hidden="true">
+    <img
+      src="assets/logo-swoosh.png"
+      alt="Mine Plan Design Laboratory Logo"
+      class="page-transition-logo"
+    />
+  </div>
+  <script>
+    (function () {
+      var ov = document.getElementById("page-transition-overlay");
+      if (!ov) return;
+      var fromParam = new URLSearchParams(window.location.search).get("from") === "acara";
+      var fromStorage = false;
+      try { fromStorage = sessionStorage.getItem("mpd_from_module") === "1"; } catch (_) {}
+      var fromReferrer = document.referrer && document.referrer.indexOf("acara.html") !== -1;
+      var navEntries = performance.getEntriesByType ? performance.getEntriesByType("navigation") : [];
+      var isBackForward = navEntries.length > 0 && navEntries[0].type === "back_forward";
+      if (fromParam || fromStorage || fromReferrer || isBackForward) {
+        ov.dataset.mode = "return";
+        ov.classList.add("is-return-mode");
+      } else {
+        ov.dataset.mode = "opening";
+      }
+    })();
+  </script>
+
+  <!-- =========================================================
        TOP NAVIGATION BAR (ADAPTIVE LIGHT / DARK ON SCROLL)
        Left: Lab Logo & Name
        Right: Report Format, Lab Manual, Regulations + Modules & Assistants shortcuts

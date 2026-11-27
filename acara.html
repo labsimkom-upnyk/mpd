@@ -20,6 +20,9 @@
   <link rel="stylesheet" href="style.css" />
 </head>
 <body class="page-module-room">
+  <script>
+    try { sessionStorage.setItem("mpd_from_module", "1"); } catch (_) {}
+  </script>
   <!-- Ambient photographic backdrop driven dynamically by active module -->
   <div id="room-backdrop" class="room-backdrop" aria-hidden="true"></div>
 
@@ -28,11 +31,11 @@
        ========================================================= -->
   <header class="site-header theme-light is-scrolled">
     <div class="header-wrap">
-      <a href="index.html#modules" class="room-back-btn">
+      <a href="index.html?from=acara#modules" class="room-back-btn">
         &larr; Back to Home
       </a>
 
-      <a href="index.html" class="brand room-brand-mini">
+      <a href="index.html?from=acara" class="brand room-brand-mini">
         <img src="assets/logo-swoosh.png" alt="Mine Plan Design Laboratory Logo" class="brand-logo" />
         <div class="brand-text">
           <span class="brand-kicker">MINE PLAN DESIGN LABORATORY</span>
