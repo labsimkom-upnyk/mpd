@@ -953,7 +953,7 @@ function initAssistantsCarouselAndMenu() {
 }
 
 /* =========================================================================
-   5. MODULE ROOM PAGE (acara.html?id=01..08) — PASSWORD GATE & CONTENT
+   5. MODULE ROOM PAGE (acara.html?id=01..06) — PASSWORD GATE & CONTENT
    ========================================================================= */
 function initModuleRoomPage() {
   if (!document.body.classList.contains("page-module-room") || typeof MODULES_LIST === "undefined") {
@@ -989,7 +989,7 @@ function initModuleRoomPage() {
   const codeBadge = document.getElementById("room-code-badge");
   if (codeBadge) codeBadge.textContent = `MODULE ${mod.id}`;
 
-  // Module Switcher Bar (01 - 08)
+  // Module Switcher Bar (01 - 06)
   const switcherEl = document.getElementById("room-switcher");
   if (switcherEl) {
     switcherEl.innerHTML =
@@ -1049,12 +1049,6 @@ function initModuleRoomPage() {
       stepsEl.innerHTML = (mod.steps || []).map((s) => `<li>${escapeHtml(s)}</li>`).join("");
     }
 
-    const noteEl = document.getElementById("room-note-text");
-    if (noteEl) {
-      noteEl.textContent =
-        mod.note || "Please contact your laboratory assistant if you encounter technical issues during this session.";
-    }
-
     const footerNavEl = document.getElementById("room-footer-nav");
     if (footerNavEl) {
       const prevHtml = prevMod
@@ -1064,20 +1058,12 @@ function initModuleRoomPage() {
            </a>`
         : `<div></div>`;
 
-      const caseLink =
-        typeof CASE_STUDY_ITEM !== "undefined" && CASE_STUDY_ITEM.link
-          ? CASE_STUDY_ITEM.link
-          : "index.html#modules";
-
       const nextHtml = nextMod
         ? `<a href="acara.html?id=${encodeURIComponent(nextMod.id)}" class="room-nav-card room-nav-next">
              <span class="room-nav-dir">Next Module &rarr;</span>
              <strong>Module ${escapeHtml(nextMod.id)}: ${escapeHtml(nextMod.title)}</strong>
            </a>`
-        : `<a href="${caseLink}" target="_blank" rel="noopener noreferrer" class="room-nav-card room-nav-next">
-             <span class="room-nav-dir">Proceed to Capstone &rarr;</span>
-             <strong>Integrated Mine Planning Case Study</strong>
-           </a>`;
+        : `<div></div>`;
 
       footerNavEl.innerHTML = `${prevHtml}${nextHtml}`;
     }

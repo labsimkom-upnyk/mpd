@@ -21,425 +21,296 @@ const MODULES_LIST = [
     roman: "I",
     password: "1",
     cardLabel: "Module 01",
-    cardKicker: "Drilling Database",
-    kicker: "MODULE 01 · SOFTWARE & DRILLHOLE DATA",
-    displayTitle: "Drilling\nDatabase",
-    title: "Software Introduction & Drilling Database",
+    cardKicker: "General Intro",
+    kicker: "MODULE 01 · 5 APR – 10 APR · ALL SOFTWARE",
+    displayTitle: "General\nIntroduction",
+    title: "General Software Introduction",
     narrative:
-      "Import and validate exploration drillhole tables—collar, survey, assay, and lithology—to construct a verified 3D borehole foundation in mine planning software.",
+      "5 Apr – 10 Apr · General overview of Micromine, Minescape, Spry, Deswik, and Vulcan, and how each module connects across the practicum.",
     image: "assets/modules/module-01.jpg",
     imagePosition: "center center",
-    software: "Mine Planning Software",
+    software: "Micromine, Minescape, Spry, Deswik, Vulcan",
     objectives: [
-      "Understand the relational structure of exploration drilling tables (collar, survey, assay, and lithology).",
-      "Import and validate drillhole datasets to eliminate overlapping intervals, missing depths, and coordinate anomalies.",
-      "Visualize 3D borehole distribution and downhole grade traces as the basis for geological modeling."
+      "Understand the general role, interface, and capabilities of Micromine, Minescape, Spry, Deswik, and Vulcan.",
+      "Map how data and outputs flow across Modules 02 through 06 in the practicum timeline.",
+      "Verify software installation, licensing, and project folder readiness before technical sessions begin."
     ],
     resources: [
       {
         code: "P-01",
         title: "Presentation Slides",
-        description: "Lecture slides covering core concepts and step-by-step workflow for Module 01 (Google Drive).",
+        description: "Introduction slides covering all five software packages and practicum continuity for Module 01 (Google Drive).",
         cta: "Open Slides",
         link: "https://drive.google.com/drive/folders/1LZ-KvaWSaIXtkgxIkfYhPLugTO2tZI-8"
       },
       {
         code: "D-01",
         title: "Lab Dataset",
-        description: "CSV/Excel collar, survey, assay, and lithology datasets required for Module 01 exercises.",
+        description: "Starter files and software setup packages required for Module 01.",
         cta: "Download Data",
         link: "https://drive.google.com/drive/folders/1LZ-KvaWSaIXtkgxIkfYhPLugTO2tZI-8"
       },
       {
         code: "S-01",
         title: "Practicum Schedule",
-        description: "Session timetable, shift assignments, and submission deadlines for Module 01.",
+        description: "Session timetable (5 Apr – 10 Apr), shift assignments, and submission deadlines for Module 01.",
         cta: "View Schedule",
         link: "https://drive.google.com/drive/folders/1LZ-KvaWSaIXtkgxIkfYhPLugTO2tZI-8"
       }
     ],
     steps: [
-      "Download all exercise files from the Lab Dataset card above.",
-      "Verify column headers, coordinate systems, and measurement units prior to software import.",
-      "Run database validation until zero critical errors remain, then save the verified project.",
-      "Capture 3D drillhole visualization outputs and compile your report following the official Lab Report Format."
-    ],
-    note:
-      "Ensure your system decimal separator (period vs. comma) matches the CSV format before importing so drillhole coordinates are not misread."
+      "Attend the general overview session for all five software packages.",
+      "Review how each assigned software track connects to subsequent practicum modules.",
+      "Download starter files and verify your workstation can open your assigned software properly.",
+      "Confirm your schedule before the next session."
+    ]
   },
   {
     id: "02",
     roman: "II",
     password: "2",
     cardLabel: "Module 02",
-    cardKicker: "Block Model",
-    kicker: "MODULE 02 · GEOLOGICAL & RESOURCE MODELING",
-    displayTitle: "Geological\nBlock Model",
-    title: "Geological & Resource Modeling (Block Model)",
+    cardKicker: "Micromine & Minescape",
+    kicker: "MODULE 02 · 26 APR – 1 MAY · OPEN-PIT & RESOURCE",
+    displayTitle: "Micromine &\nMinescape I",
+    title: "Micromine: Pit Optimization & Mine Design | Minescape: Resource Estimation",
     narrative:
-      "Construct 3D orebody solids, composite downhole assay samples into uniform lengths, and interpolate spatial grade and tonnage across a volumetric block model.",
-    image: "assets/modules/module-02.jpg",
+      "26 Apr – 1 May · Micromine: Pit Optimization and Mine Design | Minescape: Resource Estimation.",
+    image: "assets/modules/module-04.jpg",
     imagePosition: "center center",
-    software: "Mine Planning Software",
+    software: "Micromine, Minescape",
     objectives: [
-      "Interpret geological domains and construct validated 3D solid wireframes from drillhole cross-sections.",
-      "Generate equal-length assay composites to normalize sample support prior to estimation.",
-      "Build a 3D parent/sub-block model and estimate mineral resource tonnage and average grade."
+      "Micromine: Perform pit optimization and translate the optimal pit shell into an operational open-pit mine design.",
+      "Minescape: Build geological/resource models and calculate coal resource estimation tables.",
+      "Validate input topography, block/grid parameters, and geotechnical or density assumptions."
     ],
     resources: [
       {
         code: "P-02",
         title: "Presentation Slides",
-        description: "Slides covering geological wireframing, compositing, and block model estimation parameters.",
+        description: "Instructional slides for Micromine pit optimization/mine design and Minescape resource estimation.",
         cta: "Open Slides",
         link: "https://drive.google.com/drive/folders/1LZ-KvaWSaIXtkgxIkfYhPLugTO2tZI-8"
       },
       {
         code: "D-02",
         title: "Lab Dataset",
-        description: "Validated drillhole project files and surface topography for block model construction.",
+        description: "Project datasets for Micromine and Minescape tracks required in Module 02.",
         cta: "Download Data",
         link: "https://drive.google.com/drive/folders/1LZ-KvaWSaIXtkgxIkfYhPLugTO2tZI-8"
       },
       {
         code: "S-02",
         title: "Practicum Schedule",
-        description: "Session timetable, shift assignments, and submission deadlines for Module 02.",
+        description: "Session timetable (26 Apr – 1 May), shift assignments, and submission deadlines for Module 02.",
         cta: "View Schedule",
         link: "https://drive.google.com/drive/folders/1LZ-KvaWSaIXtkgxIkfYhPLugTO2tZI-8"
       }
     ],
     steps: [
-      "Open the validated drillhole project from Module 01 or load the Module 02 continuation dataset.",
-      "Construct the deposit solid wireframe and confirm closed-volume integrity.",
-      "Configure parent block and sub-block dimensions suited to deposit geometry.",
-      "Run grade estimation and export the summarized mineral resource tonnage-grade table."
-    ],
-    note:
-      "Double-check rock and ore specific gravity (density) assignments before computing total resource tonnage."
+      "Open the dataset corresponding to your assigned software track (Micromine or Minescape).",
+      "Follow the step-by-step workflow for Pit Optimization & Mine Design (Micromine) or Resource Estimation (Minescape).",
+      "Verify model outputs, volume/tonnage summaries, and design geometry constraints.",
+      "Compile screenshots, tables, and analysis following the official Lab Report Format."
+    ]
   },
   {
     id: "03",
     roman: "III",
     password: "3",
     cardLabel: "Module 03",
-    cardKicker: "Cut-Off Grade",
-    kicker: "MODULE 03 · ECONOMIC THRESHOLDS",
-    displayTitle: "Cut-Off Grade &\nStripping Ratio",
-    title: "Cut-Off Grade & Stripping Ratio Analysis",
+    cardKicker: "Micromine & Minescape",
+    kicker: "MODULE 03 · 3 MAY – 8 MAY · UNDERGROUND & OPEN-PIT",
+    displayTitle: "Micromine &\nMinescape II",
+    title: "Micromine: Stope Optimization & Underground Design | Minescape: Pit Optimization & Mine Design",
     narrative:
-      "Perform preliminary mine economics to establish the Break-Even Cut-Off Grade (BECOG), Break-Even Stripping Ratio (BESR), and grade-tonnage curves.",
-    image: "assets/modules/module-03.jpg",
+      "3 May – 8 May · Micromine: Stope Optimization and Underground Design | Minescape: Pit Optimization and Mine Design.",
+    image: "assets/modules/module-05.jpg",
     imagePosition: "center center",
-    software: "Spreadsheet & Mine Planning Software",
+    software: "Micromine, Minescape",
     objectives: [
-      "Calculate Break-Even Cut-Off Grade (BECOG) from commodity prices, metallurgical recovery, and operating costs.",
-      "Determine Break-Even Stripping Ratio (BESR) defining the economic boundary between ore and waste.",
-      "Plot and interpret Grade-Tonnage curves to evaluate reserve scenarios."
+      "Micromine: Generate economic stope shapes and design underground development/access layouts.",
+      "Minescape: Run pit optimization and build engineered open-pit benches, berms, and haul ramps.",
+      "Evaluate final recoverable tonnage, grade, and practical design compliance."
     ],
     resources: [
       {
         code: "P-03",
         title: "Presentation Slides",
-        description: "Economic formulation slides for BECOG, BESR, and grade-tonnage curve methodology.",
+        description: "Instructional slides for Micromine stope optimization/underground design and Minescape pit design.",
         cta: "Open Slides",
         link: "https://drive.google.com/drive/folders/1LZ-KvaWSaIXtkgxIkfYhPLugTO2tZI-8"
       },
       {
         code: "D-03",
         title: "Lab Dataset",
-        description: "Commodity price assumptions, recovery rates, unit cost tables, and calculation templates.",
+        description: "Project datasets for Micromine and Minescape tracks required in Module 03.",
         cta: "Download Data",
         link: "https://drive.google.com/drive/folders/1LZ-KvaWSaIXtkgxIkfYhPLugTO2tZI-8"
       },
       {
         code: "S-03",
         title: "Practicum Schedule",
-        description: "Session timetable, shift assignments, and submission deadlines for Module 03.",
+        description: "Session timetable (3 May – 8 May), shift assignments, and submission deadlines for Module 03.",
         cta: "View Schedule",
         link: "https://drive.google.com/drive/folders/1LZ-KvaWSaIXtkgxIkfYhPLugTO2tZI-8"
       }
     ],
     steps: [
-      "Review all economic parameters (metal price, mining cost, processing cost, and recovery).",
-      "Compute BECOG and BESR values using the provided spreadsheet template.",
-      "Extract tonnage-grade increments from the block model to build the Grade-Tonnage curve.",
-      "Conduct commodity price sensitivity analysis on recoverable reserves."
-    ],
-    note:
-      "Maintain strictly consistent units (USD/t, g/t, or %) across every calculation sheet and summary table."
+      "Load your assigned Module 03 project files for Micromine or Minescape.",
+      "Configure economic and geometric constraints for stope optimization or pit optimization.",
+      "Build detailed underground development (Micromine) or open-pit mine design (Minescape).",
+      "Export final design outputs and compile your report following the official Lab Report Format."
+    ]
   },
   {
     id: "04",
     roman: "IV",
     password: "4",
     cardLabel: "Module 04",
-    cardKicker: "Pit Optimization",
-    kicker: "MODULE 04 · ULTIMATE PIT LIMIT",
-    displayTitle: "Ultimate Pit\nOptimization",
-    title: "Pit Optimization (Ultimate Pit Limit)",
+    cardKicker: "Spry Scheduling",
+    kicker: "MODULE 04 · 10 MAY – 15 MAY · MANDATORY SOFTWARE",
+    displayTitle: "Spry Mine\nScheduling",
+    title: "Spry: Mine Scheduling",
     narrative:
-      "Generate nested economic pit shells across revenue factors using geotechnical slope constraints to determine the optimal Ultimate Pit Limit (UPL).",
-    image: "assets/modules/module-04.jpg",
+      "10 May – 15 May · Spry: Mine Scheduling — production scheduling, precedence rules, and balanced period-by-period excavation plans.",
+    image: "assets/modules/module-07.jpg",
     imagePosition: "center center",
-    software: "Mine Planning Software",
+    software: "Spry",
     objectives: [
-      "Configure geotechnical overall slope angles and economic block values for pit optimization.",
-      "Generate nested pit shells across a series of revenue factors.",
-      "Select the optimal Ultimate Pit Limit (UPL) through pit-by-pit cashflow and NPV analysis."
+      "Import mine design reserves and configure material fields and precedence dependencies in Spry.",
+      "Build a realistic production schedule meeting target ore output and stripping ratio constraints.",
+      "Generate scheduling charts, summary tables, and period-by-period progression outputs."
     ],
     resources: [
       {
         code: "P-04",
         title: "Presentation Slides",
-        description: "Theory and workflow of Lerchs-Grossmann / Pseudoflow optimization, revenue factors, and pit-by-pit graphs.",
+        description: "Slides covering mine scheduling workflow, dependencies, and reporting in Spry.",
         cta: "Open Slides",
         link: "https://drive.google.com/drive/folders/1LZ-KvaWSaIXtkgxIkfYhPLugTO2tZI-8"
       },
       {
         code: "D-04",
         title: "Lab Dataset",
-        description: "Economic block model and geotechnical slope sector parameters.",
+        description: "Spry scheduling dataset, reserves table, and production target specifications.",
         cta: "Download Data",
         link: "https://drive.google.com/drive/folders/1LZ-KvaWSaIXtkgxIkfYhPLugTO2tZI-8"
       },
       {
         code: "S-04",
         title: "Practicum Schedule",
-        description: "Session timetable, shift assignments, and submission deadlines for Module 04.",
+        description: "Session timetable (10 May – 15 May), shift assignments, and submission deadlines for Module 04.",
         cta: "View Schedule",
         link: "https://drive.google.com/drive/folders/1LZ-KvaWSaIXtkgxIkfYhPLugTO2tZI-8"
       }
     ],
     steps: [
-      "Import the economic block model and verify grade, density, and rock-type attributes.",
-      "Define overall slope angles per geotechnical sector together with cost and price parameters.",
-      "Execute pit optimization over the revenue factor range and analyze the pit-by-pit NPV curve.",
-      "Export the selected pit shell surface as the design guide for Module 05."
-    ],
-    note:
-      "Optimized pit shells do not yet include haul ramps; detailed ramp integration is performed in Module 05."
+      "Download and import the Module 04 reserve dataset into your Spry project.",
+      "Define scheduling calendar, equipment/production rates, and mining precedence rules.",
+      "Run and iterate the schedule to balance ore supply and waste stripping across periods.",
+      "Export progression snapshots and production charts for your Module 04 report."
+    ]
   },
   {
     id: "05",
     roman: "V",
     password: "5",
     cardLabel: "Module 05",
-    cardKicker: "Pit Design",
-    kicker: "MODULE 05 · PIT & HAUL ROAD ENGINEERING",
-    displayTitle: "Pit Design &\nHaul Roads",
-    title: "Pit Design & Mine Haul Road Engineering",
+    cardKicker: "Deswik & Vulcan",
+    kicker: "MODULE 05 · 24 MAY – 29 MAY · OPEN-PIT & RESOURCE",
+    displayTitle: "Deswik &\nVulcan I",
+    title: "Deswik: Pit Optimization & Mine Design | Vulcan: Resource Estimation",
     narrative:
-      "Translate the optimal pit shell into an operational open-pit geometry featuring engineered benches, safety berms, switchback haul ramps, and mineable reserves.",
-    image: "assets/modules/module-05.jpg",
+      "24 May – 29 May · Deswik: Pit Optimization and Mine Design | Vulcan: Resource Estimation.",
+    image: "assets/modules/module-02.jpg",
     imagePosition: "center center",
-    software: "Mine Planning Software",
+    software: "Deswik, Vulcan",
     objectives: [
-      "Apply geotechnical bench parameters including bench height, berm width, and single-bench face angle.",
-      "Design safe haul ramps with compliant road widths and maximum longitudinal grades for haul trucks.",
-      "Compute final mineable ore, waste volumes, and practical stripping ratio from the engineered pit."
+      "Deswik: Run pit optimization and translate the selected shell into a practical open-pit mine design.",
+      "Vulcan: Construct geological domains/block models and compute mineral resource estimation tables.",
+      "Verify economic parameters, slope criteria, and estimation validation checks."
     ],
     resources: [
       {
         code: "P-05",
         title: "Presentation Slides",
-        description: "Slides covering bench geometry standards, haul road width calculation, and ramp design.",
+        description: "Instructional slides for Deswik pit optimization/mine design and Vulcan resource estimation.",
         cta: "Open Slides",
         link: "https://drive.google.com/drive/folders/1LZ-KvaWSaIXtkgxIkfYhPLugTO2tZI-8"
       },
       {
         code: "D-05",
         title: "Lab Dataset",
-        description: "Topography surface, reference pit shell, and haul truck dimension specifications.",
+        description: "Project datasets for Deswik and Vulcan tracks required in Module 05.",
         cta: "Download Data",
         link: "https://drive.google.com/drive/folders/1LZ-KvaWSaIXtkgxIkfYhPLugTO2tZI-8"
       },
       {
         code: "S-05",
         title: "Practicum Schedule",
-        description: "Session timetable, shift assignments, and submission deadlines for Module 05.",
+        description: "Session timetable (24 May – 29 May), shift assignments, and submission deadlines for Module 05.",
         cta: "View Schedule",
         link: "https://drive.google.com/drive/folders/1LZ-KvaWSaIXtkgxIkfYhPLugTO2tZI-8"
       }
     ],
     steps: [
-      "Calculate minimum haul road width (typically 3.5× widest haul truck) and maximum allowable ramp grade.",
-      "Construct bench toes and crests across elevations adhering closely to the optimal pit shell.",
-      "Integrate the haul ramp from the pit bottom cleanly up to the topographic exit point.",
-      "Intersect the final pit design with surface topography to quantify ore, waste, and stripping ratio."
-    ],
-    note:
-      "Avoid overly sharp switchback radii along ramp turns to guarantee safe maneuvering for loaded haul trucks."
+      "Open the dataset matching your assigned software track (Deswik or Vulcan).",
+      "Execute Pit Optimization & Mine Design (Deswik) or Resource Estimation (Vulcan).",
+      "Validate design volumes, stripping ratios, or tonnage-grade estimation outputs.",
+      "Compile results and figures following the official Lab Report Format."
+    ]
   },
   {
     id: "06",
     roman: "VI",
     password: "6",
     cardLabel: "Module 06",
-    cardKicker: "Waste Dump",
-    kicker: "MODULE 06 · OVERBURDEN DISPOSAL",
-    displayTitle: "Waste Dump\nDesign",
-    title: "Waste Dump (Disposal) Engineering",
+    cardKicker: "Deswik & Vulcan",
+    kicker: "MODULE 06 · 31 MAY – 5 JUN · UNDERGROUND & OPEN-PIT",
+    displayTitle: "Deswik &\nVulcan II",
+    title: "Deswik: Stope Optimization & Underground Design | Vulcan: Pit Optimization & Mine Design",
     narrative:
-      "Engineer a stable terraced overburden disposal facility accounting for rock swell factors, lease boundaries, haulage distance, and slope stability criteria.",
+      "31 May – 5 Jun · Deswik: Stope Optimization and Underground Design | Vulcan: Pit Optimization and Mine Design.",
     image: "assets/modules/module-06.jpg",
     imagePosition: "center center",
-    software: "Mine Planning Software",
+    software: "Deswik, Vulcan",
     objectives: [
-      "Convert bank cubic meters (BCM) of overburden into loose cubic meters (LCM) using rock swell factors.",
-      "Select a stable disposal footprint outside potential mineral reserves and close to the pit exit.",
-      "Design terraced dump lifts, safety berms, and haul access ramps meeting volumetric capacity."
+      "Deswik: Perform stope optimization and design compliant underground development layouts.",
+      "Vulcan: Execute pit optimization and engineer detailed open-pit benches, berms, and haul ramps.",
+      "Prepare final mineable reserve summaries for report binding approval (Acc Penjilidan: 7 Jun – 12 Jun)."
     ],
     resources: [
       {
         code: "P-06",
         title: "Presentation Slides",
-        description: "Site selection criteria, swell factor calculations, and terraced waste dump geometry.",
+        description: "Instructional slides for Deswik stope optimization/underground design and Vulcan pit design.",
         cta: "Open Slides",
         link: "https://drive.google.com/drive/folders/1LZ-KvaWSaIXtkgxIkfYhPLugTO2tZI-8"
       },
       {
         code: "D-06",
         title: "Lab Dataset",
-        description: "Mining lease topography, permit boundaries (IUP), and overburden volume summary.",
+        description: "Project datasets for Deswik and Vulcan tracks required in Module 06.",
         cta: "Download Data",
         link: "https://drive.google.com/drive/folders/1LZ-KvaWSaIXtkgxIkfYhPLugTO2tZI-8"
       },
       {
         code: "S-06",
         title: "Practicum Schedule",
-        description: "Session timetable, shift assignments, and submission deadlines for Module 06.",
+        description: "Session timetable (31 May – 5 Jun), shift assignments, and submission deadlines for Module 06.",
         cta: "View Schedule",
         link: "https://drive.google.com/drive/folders/1LZ-KvaWSaIXtkgxIkfYhPLugTO2tZI-8"
       }
     ],
     steps: [
-      "Convert total bank waste volume (BCM) to loose volume (LCM) applying the specified swell factor.",
-      "Delineate the dump toe perimeter on stable terrain clear of mineral resources.",
-      "Build disposal benches bottom-up complete with access ramps and drainage berms.",
-      "Verify that final disposal storage capacity equals or exceeds total required overburden volume."
-    ],
-    note:
-      "Maintain mandatory safety buffer distances from mining lease limits, natural waterways, and mine infrastructure."
-  },
-  {
-    id: "07",
-    roman: "VII",
-    password: "7",
-    cardLabel: "Module 07",
-    cardKicker: "Scheduling",
-    kicker: "MODULE 07 · PRODUCTION SEQUENCING",
-    displayTitle: "Mine Production\nScheduling",
-    title: "Mine Production Scheduling",
-    narrative:
-      "Structure long- and short-term excavation sequences into balanced pushbacks to sustain consistent ore delivery, smoothed stripping ratios, and progression maps.",
-    image: "assets/modules/module-07.jpg",
-    imagePosition: "center center",
-    software: "Mine Planning Software",
-    objectives: [
-      "Subdivide the ultimate pit into practical mining phases (pushbacks).",
-      "Develop quarterly or annual production schedules balancing ore feed targets and stripping ratio.",
-      "Produce period-by-period mine progression (sequence) maps."
-    ],
-    resources: [
-      {
-        code: "P-07",
-        title: "Presentation Slides",
-        description: "Pushback design concepts, stripping ratio smoothing, and production scheduling methods.",
-        cta: "Open Slides",
-        link: "https://drive.google.com/drive/folders/1LZ-KvaWSaIXtkgxIkfYhPLugTO2tZI-8"
-      },
-      {
-        code: "D-07",
-        title: "Lab Dataset",
-        description: "Phase pit designs, production targets, and production chart templates.",
-        cta: "Download Data",
-        link: "https://drive.google.com/drive/folders/1LZ-KvaWSaIXtkgxIkfYhPLugTO2tZI-8"
-      },
-      {
-        code: "S-07",
-        title: "Practicum Schedule",
-        description: "Session timetable, shift assignments, and submission deadlines for Module 07.",
-        cta: "View Schedule",
-        link: "https://drive.google.com/drive/folders/1LZ-KvaWSaIXtkgxIkfYhPLugTO2tZI-8"
-      }
-    ],
-    steps: [
-      "Tabulate bench-by-bench ore and waste availability within each designed pushback.",
-      "Sequence top-down excavation across periods to satisfy periodic ore production targets.",
-      "Smooth the stripping ratio profile to avoid extreme fluctuations in fleet requirements.",
-      "Generate periodic progression maps and production charts for the scheduling report."
-    ],
-    note:
-      "Enforce strict vertical and lateral precedence rules: lower benches cannot be mined until overlying blocks are cleared."
-  },
-  {
-    id: "08",
-    roman: "VIII",
-    password: "8",
-    cardLabel: "Module 08",
-    cardKicker: "Fleet & Economics",
-    kicker: "MODULE 08 · FLEET & CASHFLOW ANALYSIS",
-    displayTitle: "Fleet Sizing &\nEconomics",
-    title: "Fleet Requirement & Economic Evaluation",
-    narrative:
-      "Compute excavator-truck cycle times, fleet match factors, and capital/operating cashflows to evaluate full project feasibility via NPV, IRR, and Payback Period.",
-    image: "assets/modules/module-08.jpg",
-    imagePosition: "center center",
-    software: "Spreadsheet & Mine Planning Software",
-    objectives: [
-      "Calculate cycle times and hourly productivities for loading and hauling equipment.",
-      "Determine fleet match factor and optimal unit counts required per production period.",
-      "Construct a project cashflow model to compute Net Present Value (NPV), IRR, and Payback Period."
-    ],
-    resources: [
-      {
-        code: "P-08",
-        title: "Presentation Slides",
-        description: "Fleet productivity, match factor optimization, CAPEX/OPEX estimation, and NPV/IRR evaluation.",
-        cta: "Open Slides",
-        link: "https://drive.google.com/drive/folders/1LZ-KvaWSaIXtkgxIkfYhPLugTO2tZI-8"
-      },
-      {
-        code: "D-08",
-        title: "Lab Dataset",
-        description: "Heavy equipment specification catalog, haulage profiles per period, and cashflow template.",
-        cta: "Download Data",
-        link: "https://drive.google.com/drive/folders/1LZ-KvaWSaIXtkgxIkfYhPLugTO2tZI-8"
-      },
-      {
-        code: "S-08",
-        title: "Practicum Schedule",
-        description: "Session timetable, shift assignments, and submission deadlines for Module 08.",
-        cta: "View Schedule",
-        link: "https://drive.google.com/drive/folders/1LZ-KvaWSaIXtkgxIkfYhPLugTO2tZI-8"
-      }
-    ],
-    steps: [
-      "Measure average haulage distances from active faces to ROM/crusher and waste dump per period.",
-      "Compute excavator and dump truck productivity, required unit counts, and fleet match factor.",
-      "Estimate total capital expenditure (CAPEX) and operating expenditure (OPEX) from the production schedule.",
-      "Assemble the discounted cashflow table to determine NPV, IRR, and Payback Period."
-    ],
-    note:
-      "An ideal match factor approaches 1.0; document the operational trade-off whenever excavator or truck queuing occurs."
+      "Load your assigned Module 06 project files for Deswik or Vulcan.",
+      "Configure optimization and design parameters for underground stopes (Deswik) or open pit (Vulcan).",
+      "Verify geometric compliance, recoverable quantities, and visual outputs.",
+      "Finalize your report ahead of Acc Penjilidan (7 Jun – 12 Jun)."
+    ]
   }
 ];
-
-const CASE_STUDY_ITEM = {
-  id: "09",
-  cardLabel: "Case Study",
-  cardKicker: "Capstone Project",
-  kicker: "CAPSTONE · INTEGRATED MINE PLANNING",
-  displayTitle: "Mine Planning\nCase Study",
-  title: "Integrated Mine Planning Case Study",
-  narrative:
-    "An end-to-end capstone project uniting geological block modeling, ultimate pit and disposal engineering, production scheduling, and financial feasibility.",
-  image: "assets/modules/module-09.jpg",
-  imagePosition: "center center",
-  link: "https://drive.google.com/drive/folders/1CHvD43W4ufRIKo8if_z380y1b6Oiq6qE",
-  external: true
-};
 
 const ASSISTANTS_LIST = [
   {
