@@ -25,10 +25,11 @@ const MODULES_LIST = [
     kicker: "MODULE 01 · 5 APR – 10 APR · ALL SOFTWARE",
     displayTitle: "General\nIntroduction",
     title: "General Software Introduction",
-    narrative:
-      "5 Apr – 10 Apr · General overview of Micromine, Minescape, Spry, Deswik, and Vulcan, and how each module connects across the practicum.",
+    titleLines: [
+      "General Software Introduction"
+    ],
     image: "assets/modules/module-01.jpg",
-    imagePosition: "center center",
+    imagePosition: "68% center",
     software: "Micromine, Minescape, Spry, Deswik, Vulcan",
     objectives: [
       "Understand the general role, interface, and capabilities of Micromine, Minescape, Spry, Deswik, and Vulcan.",
@@ -73,11 +74,13 @@ const MODULES_LIST = [
     cardKicker: "Micromine & Minescape",
     kicker: "MODULE 02 · 26 APR – 1 MAY · OPEN-PIT & RESOURCE",
     displayTitle: "Micromine &\nMinescape I",
-    title: "Micromine: Pit Optimization & Mine Design | Minescape: Resource Estimation",
-    narrative:
-      "26 Apr – 1 May · Micromine: Pit Optimization and Mine Design | Minescape: Resource Estimation.",
-    image: "assets/modules/module-04.jpg",
-    imagePosition: "center center",
+    title: "Micromine: Pit Optimization & Mine Design / Minescape: Resource Estimation",
+    titleLines: [
+      "Micromine: Pit Optimization & Mine Design",
+      "Minescape: Resource Estimation"
+    ],
+    image: "assets/modules/module-02.jpg",
+    imagePosition: "68% center",
     software: "Micromine, Minescape",
     objectives: [
       "Micromine: Perform pit optimization and translate the optimal pit shell into an operational open-pit mine design.",
@@ -122,11 +125,13 @@ const MODULES_LIST = [
     cardKicker: "Micromine & Minescape",
     kicker: "MODULE 03 · 3 MAY – 8 MAY · UNDERGROUND & OPEN-PIT",
     displayTitle: "Micromine &\nMinescape II",
-    title: "Micromine: Stope Optimization & Underground Design | Minescape: Pit Optimization & Mine Design",
-    narrative:
-      "3 May – 8 May · Micromine: Stope Optimization and Underground Design | Minescape: Pit Optimization and Mine Design.",
-    image: "assets/modules/module-05.jpg",
-    imagePosition: "center center",
+    title: "Micromine: Stope Optimization & Underground Design / Minescape: Pit Optimization & Mine Design",
+    titleLines: [
+      "Micromine: Stope Optimization & Underground Design",
+      "Minescape: Pit Optimization & Mine Design"
+    ],
+    image: "assets/modules/module-03.jpg",
+    imagePosition: "66% center",
     software: "Micromine, Minescape",
     objectives: [
       "Micromine: Generate economic stope shapes and design underground development/access layouts.",
@@ -172,9 +177,10 @@ const MODULES_LIST = [
     kicker: "MODULE 04 · 10 MAY – 15 MAY · MANDATORY SOFTWARE",
     displayTitle: "Spry Mine\nScheduling",
     title: "Spry: Mine Scheduling",
-    narrative:
-      "10 May – 15 May · Spry: Mine Scheduling — production scheduling, precedence rules, and balanced period-by-period excavation plans.",
-    image: "assets/modules/module-07.jpg",
+    titleLines: [
+      "Spry: Mine Scheduling"
+    ],
+    image: "assets/modules/module-04.jpg",
     imagePosition: "center center",
     software: "Spry",
     objectives: [
@@ -220,11 +226,13 @@ const MODULES_LIST = [
     cardKicker: "Deswik & Vulcan",
     kicker: "MODULE 05 · 24 MAY – 29 MAY · OPEN-PIT & RESOURCE",
     displayTitle: "Deswik &\nVulcan I",
-    title: "Deswik: Pit Optimization & Mine Design | Vulcan: Resource Estimation",
-    narrative:
-      "24 May – 29 May · Deswik: Pit Optimization and Mine Design | Vulcan: Resource Estimation.",
-    image: "assets/modules/module-02.jpg",
-    imagePosition: "center center",
+    title: "Deswik: Pit Optimization & Mine Design / Vulcan: Resource Estimation",
+    titleLines: [
+      "Deswik: Pit Optimization & Mine Design",
+      "Vulcan: Resource Estimation"
+    ],
+    image: "assets/modules/module-05.jpg",
+    imagePosition: "68% center",
     software: "Deswik, Vulcan",
     objectives: [
       "Deswik: Run pit optimization and translate the selected shell into a practical open-pit mine design.",
@@ -269,11 +277,13 @@ const MODULES_LIST = [
     cardKicker: "Deswik & Vulcan",
     kicker: "MODULE 06 · 31 MAY – 5 JUN · UNDERGROUND & OPEN-PIT",
     displayTitle: "Deswik &\nVulcan II",
-    title: "Deswik: Stope Optimization & Underground Design | Vulcan: Pit Optimization & Mine Design",
-    narrative:
-      "31 May – 5 Jun · Deswik: Stope Optimization and Underground Design | Vulcan: Pit Optimization and Mine Design.",
+    title: "Deswik: Stope Optimization & Underground Design / Vulcan: Pit Optimization & Mine Design",
+    titleLines: [
+      "Deswik: Stope Optimization & Underground Design",
+      "Vulcan: Pit Optimization & Mine Design"
+    ],
     image: "assets/modules/module-06.jpg",
-    imagePosition: "center center",
+    imagePosition: "66% center",
     software: "Deswik, Vulcan",
     objectives: [
       "Deswik: Perform stope optimization and design compliant underground development layouts.",

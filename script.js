@@ -417,7 +417,6 @@ function getShowcaseItems() {
     kicker: mod.kicker,
     displayTitle: mod.displayTitle,
     title: mod.title,
-    narrative: mod.narrative,
     image: mod.image,
     imagePosition: mod.imagePosition || "center center",
     link: `acara.html?id=${encodeURIComponent(mod.id)}`,
@@ -464,7 +463,6 @@ function initModulesSlider() {
   const infoCol = document.querySelector(".slider-info-col");
   const kickerEl = document.getElementById("slider-kicker");
   const titleEl = document.getElementById("slider-title");
-  const narrativeEl = document.getElementById("slider-narrative");
   const ctaIconEl = document.getElementById("slider-cta-icon");
   const ctaBtnEl = document.getElementById("slider-cta-btn");
   const ctaTextEl = document.getElementById("slider-cta-text");
@@ -534,7 +532,6 @@ function initModulesSlider() {
         titleEl.innerHTML = buildFlowWordMarkup(item.displayTitle, 210, 72);
       }
     }
-    if (narrativeEl) narrativeEl.textContent = item.narrative;
     if (ctaTextEl) ctaTextEl.textContent = item.ctaText;
 
     [ctaIconEl, ctaBtnEl].forEach((el) => {
@@ -1000,6 +997,16 @@ function initModuleRoomPage() {
       }).join("");
   }
 
+  function formatRoomTitleLines(moduleObj, className) {
+    const lines =
+      Array.isArray(moduleObj.titleLines) && moduleObj.titleLines.length
+        ? moduleObj.titleLines
+        : [moduleObj.title];
+    return lines
+      .map((line) => `<span class="${className}">${escapeHtml(line)}</span>`)
+      .join("");
+  }
+
   function unlockAndPopulateRoom() {
     document.title = `Module ${mod.id}: ${mod.title} — Mine Plan Design Laboratory`;
 
@@ -1010,11 +1017,10 @@ function initModuleRoomPage() {
           <div class="room-hero-meta">
             <span class="room-pill room-pill-gold">MODULE ${escapeHtml(mod.id)}</span>
           </div>
-          <h1 class="room-hero-title">${escapeHtml(mod.title)}</h1>
-          <p class="room-hero-desc">${escapeHtml(mod.narrative)}</p>
+          <h1 class="room-hero-title">${formatRoomTitleLines(mod, "room-title-line")}</h1>
         </div>
         <div class="room-hero-visual">
-          <img src="${mod.image}" alt="Module ${escapeHtml(mod.id)}: ${escapeHtml(mod.title)}" />
+          <img src="${mod.image}" alt="Module ${escapeHtml(mod.id)}: ${escapeHtml(mod.title)}" style="object-position: ${mod.imagePosition || "center center"}" />
         </div>
       `;
     }
@@ -1054,14 +1060,14 @@ function initModuleRoomPage() {
       const prevHtml = prevMod
         ? `<a href="acara.html?id=${encodeURIComponent(prevMod.id)}" class="room-nav-card">
              <span class="room-nav-dir">&larr; Previous Module</span>
-             <strong>Module ${escapeHtml(prevMod.id)}: ${escapeHtml(prevMod.title)}</strong>
+             <strong><span class="room-nav-line">Module ${escapeHtml(prevMod.id)}</span>${formatRoomTitleLines(prevMod, "room-nav-line")}</strong>
            </a>`
         : `<div></div>`;
 
       const nextHtml = nextMod
         ? `<a href="acara.html?id=${encodeURIComponent(nextMod.id)}" class="room-nav-card room-nav-next">
              <span class="room-nav-dir">Next Module &rarr;</span>
-             <strong>Module ${escapeHtml(nextMod.id)}: ${escapeHtml(nextMod.title)}</strong>
+             <strong><span class="room-nav-line">Module ${escapeHtml(nextMod.id)}</span>${formatRoomTitleLines(nextMod, "room-nav-line")}</strong>
            </a>`
         : `<div></div>`;
 
