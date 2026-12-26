@@ -11,7 +11,8 @@ const LAB_CONFIG = {
   docs: {
     reportFormat: "https://drive.google.com/drive/folders/1F_GwGfQdwwK6QBRptel_AIBLvNMVPJJE",
     labManual: "https://drive.google.com/drive/folders/1-zMuTLhX_UpdDlID4rgXIJeVytRyeJQW",
-    regulations: "https://drive.google.com/drive/folders/1DL260wVIFwa9GalUEEsTtk2OMoZJF3aE"
+    regulations: "https://drive.google.com/drive/folders/1DL260wVIFwa9GalUEEsTtk2OMoZJF3aE",
+    schedule: "https://labsimkom-upnyk.github.io/Pemilihan-Jadwal/"
   }
 };
 
